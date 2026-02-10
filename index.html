@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นู๋เลี่ยนพาเพลิน 👽</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDZhg8am1uFrbwNDkZYKbcW93Hz2wAqo-w",
+            authDomain: "nulian-game1.firebaseapp.com",
+            databaseURL: "https://nulian-game1-default-rtdb.firebaseio.com",
+            projectId: "nulian-game1",
+            storageBucket: "nulian-game1.firebasestorage.app",
+            messagingSenderId: "671162521470",
+            appId: "1:671162521470:web:2eb0c7ad8f883b3be4c52f",
+            measurementId: "G-JGMKX9N4D1"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, 
+                #ffb6c1 0%, 
+                #e6e6fa 25%, 
+                #87ceeb 50%, 
+                #98fb98 75%, 
+                #fffacd 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Login Page */
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,182,193,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,182,193,0.8); }
+        }
+
+        h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569, #8e44ad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="password"], input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #ffb6c1;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Kanit', sans-serif;
+            background: rgba(255,255,255,0.7);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255,107,157,0.2);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .hint a {
+            color: #ff6b9d;
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff9a9e, #ff6b9d);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,157,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,157,0.5);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            box-shadow: 0 4px 15px rgba(168,85,247,0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168,85,247,0.5);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245,158,11,0.4);
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245,158,11,0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ddd;
+            color: #666;
+        }
+
+        .btn-outline:hover {
+            border-color: #ff6b9d;
+            color: #ff6b9d;
+        }
+
+        .error {
+            background: #ffe0e0;
+            border: 2px solid #ff9999;
+            color: #cc0000;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ffb6c1;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Kanit', sans-serif;
+            font-size: 14px;
+        }
+
+        .login-tab.active {
+            background: linear-gradient(135deg, #ff9a9e, #ff6b9d);
+            color: white;
+            border-color: #ff6b9d;
+        }
+
+        .login-tab:hover:not(.active) {
+            background: rgba(255,255,255,0.8);
+        }
+
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .switch-link {
+            color: #ff6b9d;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Main App */
+        .main-app {
+            display: none;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .header-title h2 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .header-title p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.7);
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.9);
+        }
+
+        .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-badge.user {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            color: white;
+        }
+
+        .user-badge.admin {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: white;
+        }
+
+        .model-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* Game Menu */
+        .game-menu {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .game-tab {
+            padding: 10px 5px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Kanit', sans-serif;
+            font-size: 11px;
+        }
+
+        .game-tab:hover {
+            background: rgba(255,255,255,0.8);
+            transform: translateY(-2px);
+        }
+
+        .game-tab.active {
+            background: linear-gradient(135deg, #ff9a9e, #ff6b9d);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255,107,157,0.4);
+        }
+
+        .game-tab .emoji {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Game Content */
+        .game-content {
+            display: none;
+        }
+
+        .game-content.active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .btn-option {
+            padding: 10px 5px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Kanit', sans-serif;
+            font-size: 11px;
+        }
+
+        .btn-option:hover {
+            background: rgba(255,255,255,0.9);
+        }
+
+        .btn-option.selected {
+            border-color: #ff6b9d;
+            background: linear-gradient(135deg, #ff9a9e, #ff6b9d);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255,107,157,0.3);
+        }
+
+        .btn-option .emoji {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #ff9a9e, #ff6b9d);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,157,0.4);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ffb347, #ff8c42);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,140,66,0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            box-shadow: 0 4px 15px rgba(168,85,247,0.4);
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59,130,246,0.4);
+        }
+
+        .btn-teal {
+            background: linear-gradient(135deg, #2dd4bf, #06b6d4);
+            color: white;
+            box-shadow: 0 4px 15px rgba(6,182,212,0.4);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239,68,68,0.4);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #fff5e6, #ffe4cc);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d97706;
+            margin-bottom: 8px;
+        }
+
+        .result-desc {
+            color: #b45309;
+            font-size: 14px;
+        }
+
+        .action-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Fortune specific */
+        .lucky-color {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .color-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .lucky-numbers {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .lucky-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* Game specific */
+        .question-box {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #1e40af;
+            font-weight: 500;
+        }
+
+        .answer-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            transition: width 0.3s;
+        }
+
+        /* Choice game */
+        .story-box {
+            background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .story-text {
+            color: #0f766e;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .choice-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .choice-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Kanit', sans-serif;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .choice-a {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            color: white;
+        }
+
+        .choice-b {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            color: white;
+        }
+
+        .choice-badge {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .ending-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .ending-jackpot {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .ending-fail {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        }
+
+        .twist-box {
+            background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        /* Food favorites */
+        .favorites-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .favorite-tag {
+            padding: 6px 12px;
+            background: #fce7f3;
+            color: #be185d;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* Admin Dashboard */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.7);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff6b9d;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        .user-item.banned {
+            opacity: 0.5;
+            background: rgba(239,68,68,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff9a9e, #ff6b9d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .user-details {
+            text-align: left;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .user-password {
+            font-size: 11px;
+            color: #666;
+            font-family: monospace;
+            background: rgba(0,0,0,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 2px;
+            display: inline-block;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .badge-banned {
+            background: #ef4444;
+            color: white;
+        }
+
+        .badge-admin {
+            background: #f59e0b;
+            color: white;
+        }
+
+        /* Ban reason display */
+        .ban-reason {
+            font-size: 11px;
+            color: #ef4444;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .game-menu {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .game-tab:nth-child(4),
+            .game-tab:nth-child(5),
+            .game-tab:nth-child(6) {
+                grid-column: span 1;
+            }
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="login-card">
+            <div class="logo">👽</div>
+            <h1>นู๋เลี่ยนพาเพลิน</h1>
+            <p class="subtitle">แอพสนุกๆ ที่จะทำให้วันของคุณสดใสขึ้น! ✨</p>
+            
+            <!-- Login Tabs -->
+            <div class="login-tabs">
+                <button class="login-tab active" onclick="switchLoginTab('user')" id="tab-user">
+                    👤 ผู้ใช้ทั่วไป
+                </button>
+                <button class="login-tab" onclick="switchLoginTab('admin')" id="tab-admin">
+                    👑 แอดมิน
+                </button>
+            </div>
+
+            <!-- User Login/Register Form -->
+            <div id="form-user" class="login-form active">
+                <div id="userLoginSection">
+                    <div class="input-group">
+                        <label>📧 อีเมล</label>
+                        <input type="email" id="userEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 รหัสผ่าน</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="userPassword" placeholder="รหัสผ่านของคุณ">
+                            <button class="toggle-password" onclick="togglePassword('userPassword')">👁️</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>🔑 Gemini API Key</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="userApiKey" placeholder="ใส่ API Key ของคุณ">
+                            <button class="toggle-password" onclick="togglePassword('userApiKey')">👁️</button>
+                        </div>
+                        <p class="hint">รับ API Key ฟรีได้ที่ <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+                    </div>
+                    <div id="userError"></div>
+                    <button class="btn btn-primary" id="userLoginBtn" onclick="userLogin()">
+                        🔐 เข้าสู่ระบบ
+                    </button>
+                    <p style="margin-top: 15px; font-size: 13px; color: #666;">
+                        ยังไม่มีบัญชี? <span class="switch-link" onclick="showRegister()">สมัครสมาชิก</span>
+                    </p>
+                </div>
+
+                <div id="userRegisterSection" style="display: none;">
+                    <div class="input-group">
+                        <label>👤 ชื่อผู้ใช้</label>
+                        <input type="text" id="regUsername" placeholder="ชื่อที่จะแสดง">
+                    </div>
+                    <div class="input-group">
+                        <label>📧 อีเมล</label>
+                        <input type="email" id="regEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 รหัสผ่าน</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="regPassword" placeholder="ตั้งรหัสผ่าน">
+                            <button class="toggle-password" onclick="togglePassword('regPassword')">👁️</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>🔑 Gemini API Key</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="regApiKey" placeholder="ใส่ API Key ของคุณ">
+                            <button class="toggle-password" onclick="togglePassword('regApiKey')">👁️</button>
+                        </div>
+                        <p class="hint">รับ API Key ฟรีได้ที่ <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+                    </div>
+                    <div id="regError"></div>
+                    <button class="btn btn-secondary" id="regBtn" onclick="userRegister()">
+                        ✨ สมัครสมาชิก
+                    </button>
+                    <p style="margin-top: 15px; font-size: 13px; color: #666;">
+                        มีบัญชีแล้ว? <span class="switch-link" onclick="showLogin()">เข้าสู่ระบบ</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Admin Login Form -->
+            <div id="form-admin" class="login-form">
+                <div class="input-group">
+                    <input type="text" id="adminUsername" placeholder="">
+                </div>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input type="password" id="adminPassword" placeholder="">
+                        <button class="toggle-password" onclick="togglePassword('adminPassword')">👁️</button>
+                    </div>
+                </div>
+                <div id="adminError"></div>
+                <button class="btn btn-admin" id="adminLoginBtn" onclick="adminLogin()">
+                    👑 เข้าสู่ระบบแอดมิน
+                </button>
+            </div>
+        </div>
+
+        <!-- Main App (User) -->
+        <div id="mainApp" class="main-app">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-logo">👽</div>
+                    <div class="header-title">
+                        <h2>นู๋เลี่ยนพาเพลิน</h2>
+                        <p id="welcomeText">ยินดีต้อนรับ!</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="logout()" title="ออกจากระบบ">🚪</button>
+                </div>
+            </div>
+
+            <!-- User Badge -->
+            <span class="user-badge user" id="userBadge">👤 ผู้ใช้</span>
+
+            <!-- Model Badge -->
+            <div class="model-badge">
+                🤖 <span id="currentModel">กำลังโหลด...</span>
+            </div>
+
+            <!-- Game Menu -->
+            <div class="game-menu">
+                <button class="game-tab active" onclick="switchGame('joke')">
+                    <span class="emoji">😂</span>
+                    ตลก
+                </button>
+                <button class="game-tab" onclick="switchGame('food')">
+                    <span class="emoji">🍜</span>
+                    อาหาร
+                </button>
+                <button class="game-tab" onclick="switchGame('fortune')">
+                    <span class="emoji">🔮</span>
+                    ดูดวง
+                </button>
+                <button class="game-tab" onclick="switchGame('game')">
+                    <span class="emoji">🎮</span>
+                    ทายของ
+                </button>
+                <button class="game-tab" onclick="switchGame('choice')">
+                    <span class="emoji">🛤️</span>
+                    เลือกทาง
+                </button>
+                <button class="game-tab" onclick="switchGame('rps')">
+                    <span class="emoji">✊</span>
+                    เป่ายิ้งฉุบ
+                </button>
+            </div>
+
+            <!-- Game 1: Joke -->
+            <div id="game-joke" class="game-content active">
+                <div class="card">
+                    <div class="card-title">😂 เรื่องตลก + ภาพ</div>
+                    <div class="input-group">
+                        <label>หัวข้อเรื่องตลก</label>
+                        <input type="text" id="jokeTopic" placeholder="ใส่หัวข้อที่นี่ หรือกดสุ่ม..." style="margin-bottom: 10px;">
+                        <button class="btn btn-outline" onclick="randomTopic()" style="width: auto; padding: 8px 15px; font-size: 13px;">🎲 สุ่มหัวข้อ</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">แนวตลก</div>
+                    <div class="btn-group">
+                        <button class="btn-option selected" data-style="silly" onclick="selectStyle(this, 'silly')">
+                            <span class="emoji">😜</span>
+                            กวน
+                        </button>
+                        <button class="btn-option" data-style="deadpan" onclick="selectStyle(this, 'deadpan')">
+                            <span class="emoji">😐</span>
+                            หน้าตาย
+                        </button>
+                        <button class="btn-option" data-style="twist" onclick="selectStyle(this, 'twist')">
+                            <span class="emoji">😏</span>
+                            หักมุม
+                        </button>
+                        <button class="btn-option" data-style="cringe" onclick="selectStyle(this, 'cringe')">
+                            <span class="emoji">😅</span>
+                            เสี่ยว
+                        </button>
+                    </div>
+                    <button class="btn btn-pink" onclick="generateJoke()" id="jokeBtn">
+                        ✨ สร้างเรื่องตลก
+                    </button>
+                </div>
+
+                <div id="jokeResult"></div>
+            </div>
+
+            <!-- Game 2: Food -->
+            <div id="game-food" class="game-content">
+                <div class="card">
+                    <div class="card-title">🍜 สุ่มกินอะไรดีวันนี้</div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">💵 งบประมาณ</label>
+                        <div class="btn-group">
+                            <button class="btn-option" data-budget="50" onclick="selectOption(this, 'budget', '50')">
+                                <span class="emoji">💵</span>50 บ.
+                            </button>
+                            <button class="btn-option" data-budget="100" onclick="selectOption(this, 'budget', '100')">
+                                <span class="emoji">💵</span>100 บ.
+                            </button>
+                            <button class="btn-option" data-budget="200" onclick="selectOption(this, 'budget', '200')">
+                                <span class="emoji">💵</span>200 บ.
+                            </button>
+                            <button class="btn-option selected" data-budget="unlimited" onclick="selectOption(this, 'budget', 'unlimited')">
+                                <span class="emoji">💰</span>ไม่จำกัด
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">🌅 มื้ออาหาร</label>
+                        <div class="btn-group">
+                            <button class="btn-option" data-meal="breakfast" onclick="selectOption(this, 'meal', 'breakfast')">
+                                <span class="emoji">🌅</span>เช้า
+                            </button>
+                            <button class="btn-option selected" data-meal="lunch" onclick="selectOption(this, 'meal', 'lunch')">
+                                <span class="emoji">☀️</span>เที่ยง
+                            </button>
+                            <button class="btn-option" data-meal="dinner" onclick="selectOption(this, 'meal', 'dinner')">
+                                <span class="emoji">🌙</span>เย็น
+                            </button>
+                            <button class="btn-option" data-meal="late-night" onclick="selectOption(this, 'meal', 'late-night')">
+                                <span class="emoji">🌃</span>ดึก
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">🌶️ ความเผ็ด</label>
+                        <div class="btn-group" style="grid-template-columns: repeat(3, 1fr);">
+                            <button class="btn-option" data-spiciness="none" onclick="selectOption(this, 'spiciness', 'none')">
+                                <span class="emoji">😊</span>ไม่เผ็ด
+                            </button>
+                            <button class="btn-option selected" data-spiciness="medium" onclick="selectOption(this, 'spiciness', 'medium')">
+                                <span class="emoji">😅</span>กลาง
+                            </button>
+                            <button class="btn-option" data-spiciness="spicy" onclick="selectOption(this, 'spiciness', 'spicy')">
+                                <span class="emoji">🥵</span>เผ็ด
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-orange" onclick="generateFood()" id="foodBtn">
+                        🎲 สุ่มเมนู!
+                    </button>
+                </div>
+
+                <div id="foodResult"></div>
+            </div>
+
+            <!-- Game 3: Fortune -->
+            <div id="game-fortune" class="game-content">
+                <div class="card">
+                    <div class="card-title">🔮 ดูดวง (สายฮา)</div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">เลือกหัวข้อ</label>
+                        <div class="btn-group">
+                            <button class="btn-option" data-topic="work" onclick="selectOption(this, 'topic', 'work')">
+                                <span class="emoji">💼</span>งาน
+                            </button>
+                            <button class="btn-option" data-topic="money" onclick="selectOption(this, 'topic', 'money')">
+                                <span class="emoji">💰</span>เงิน
+                            </button>
+                            <button class="btn-option selected" data-topic="love" onclick="selectOption(this, 'topic', 'love')">
+                                <span class="emoji">💕</span>ความรัก
+                            </button>
+                            <button class="btn-option" data-topic="luck" onclick="selectOption(this, 'topic', 'luck')">
+                                <span class="emoji">🍀</span>โชคลาภ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">โหมด</label>
+                        <div class="btn-group" style="grid-template-columns: 1fr;">
+                            <button class="btn-option selected" data-mode="light" onclick="selectOption(this, 'mode', 'light')">
+                                <span class="emoji">😊</span>ฮาเบาๆ - ตลกเบาๆ ไม่จริงจัง
+                            </button>
+                            <button class="btn-option" data-mode="intense" onclick="selectOption(this, 'mode', 'intense')">
+                                <span class="emoji">😂</span>ฮาจัดๆ - ฮาหนักมาก
+                            </button>
+                            <button class="btn-option" data-mode="dark-humor" onclick="selectOption(this, 'mode', 'dark-humor')">
+                                <span class="emoji">😏</span>ตลกร้าย - แซ่บแต่ไม่ดราม่า
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">👕 เลือกสีเสื้อที่ใส่วันนี้</label>
+                        <div class="shirt-colors" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                            <button class="color-btn selected" data-color="red" onclick="selectShirtColor(this, 'red')" style="width: 40px; height: 40px; border-radius: 50%; background: #ef4444; border: 3px solid #ff6b9d; cursor: pointer;"></button>
+                            <button class="color-btn" data-color="orange" onclick="selectShirtColor(this, 'orange')" style="width: 40px; height: 40px; border-radius: 50%; background: #f97316; border: 3px solid transparent; cursor: pointer;"></button>
+                            <button class="color-btn" data-color="yellow" onclick="selectShirtColor(this, 'yellow')" style="width: 40px; height: 40px; border-radius: 50%; background: #eab308; border: 3px solid transparent; cursor: pointer;"></button>
+                            <button class="color-btn" data-color="green" onclick="selectShirtColor(this, 'green')" style="width: 40px; height: 40px; border-radius: 50%; background: #22c55e; border: 3px solid transparent; cursor: pointer;"></button>
+                            <button class="color-btn" data-color="blue" onclick="selectShirtColor(this, 'blue')" style="width: 40px; height: 40px; border-radius: 50%; background: #3b82f6; border: 3px solid transparent; cursor: pointer;"></button>
+                            <button class="color-btn" data-color="purple" onclick="selectShirtColor(this, 'purple')" style="width: 40px; height: 40px; border-radius: 50%; background: #a855f7; border: 3px solid transparent; cursor: pointer;"></button>
+                            <button class="color-btn" data-color="pink" onclick="selectShirtColor(this, 'pink')" style="width: 40px; height: 40px; border-radius: 50%; background: #ec4899; border: 3px solid transparent; cursor: pointer;"></button>
+                            <button class="color-btn" data-color="white" onclick="selectShirtColor(this, 'white')" style="width: 40px; height: 40px; border-radius: 50%; background: #ffffff; border: 3px solid transparent; cursor: pointer; box-shadow: 0 0 0 1px #ddd;"></button>
+                            <button class="color-btn" data-color="black" onclick="selectShirtColor(this, 'black')" style="width: 40px; height: 40px; border-radius: 50%; background: #1f2937; border: 3px solid transparent; cursor: pointer;"></button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-purple" onclick="generateFortune()" id="fortuneBtn">
+                        🔮 ทำนายดวง
+                    </button>
+                </div>
+
+                <div id="fortuneResult"></div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div class="card-title" style="margin-bottom: 5px;">🎴 ไพ่ประจำวัน</div>
+                            <p style="font-size: 13px; color: #666;">สุ่มไพ่เสริมดวงวันนี้</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="drawDailyCard()" style="width: auto; padding: 10px 20px;">
+                            สุ่มไพ่
+                        </button>
+                    </div>
+                    <div id="dailyCard" style="margin-top: 15px; text-align: center;"></div>
+                </div>
+            </div>
+
+            <!-- Game 4: Guess Object -->
+            <div id="game-game" class="game-content">
+                <div id="gameIdle">
+                    <div class="card" style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #60a5fa, #3b82f6); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px;">
+                            🎮
+                        </div>
+                        <h3 style="margin-bottom: 10px;">พร้อมเล่นมั้ย?</h3>
+                        <p style="color: #666; margin-bottom: 20px;">
+                            คิดของ 1 อย่างที่คุณถืออยู่หรืออยู่ใกล้ตัว<br>
+                            แล้วตอบคำถามให้นู๋เลี่ยนทาย!
+                        </p>
+                        
+                        <div style="background: #dbeafe; border-radius: 12px; padding: 15px; text-align: left; margin-bottom: 20px;">
+                            <p style="font-weight: 600; color: #1e40af; margin-bottom: 10px;">💡 กติกา</p>
+                            <ul style="color: #1e40af; font-size: 13px; padding-left: 20px;">
+                                <li>เลือกของทั่วไปในชีวิตประจำวัน</li>
+                                <li>ตอบได้แค่ ใช่ / ไม่ใช่ / ไม่แน่ใจ</li>
+                                <li>นู๋เลี่ยนถามได้สูงสุด 16 คำถาม</li>
+                                <li>ถ้านู๋เลี่ยนใกล้เคียง กด "รู้ได้ไง" ได้เลย!</li>
+                            </ul>
+                        </div>
+
+                        <button class="btn btn-blue" onclick="startGuessGame()">
+                            🎮 เริ่มเกม!
+                        </button>
+                    </div>
+                </div>
+
+                <div id="gamePlaying" style="display: none;">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div class="card-title" style="margin: 0;">🎮 คำถามที่ <span id="questionNum">1</span>/16</div>
+                            <button class="btn btn-outline" onclick="toggleHistory()" style="width: auto; padding: 6px 12px; font-size: 12px;">
+                                📜 ประวัติ
+                            </button>
+                        </div>
+                        
+                        <div class="question-box">
+                            <div id="questionText" class="question-text">กำลังโหลด...</div>
+                        </div>
+
+                        <div class="answer-btns">
+                            <button class="btn" style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white;" onclick="answerQuestion('yes')">
+                                ✅ ใช่
+                            </button>
+                            <button class="btn" style="background: linear-gradient(135deg, #f472b6, #ec4899); color: white;" onclick="answerQuestion('no')">
+                                ❌ ไม่ใช่
+                            </button>
+                            <button class="btn" style="background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white;" onclick="answerQuestion('unsure')">
+                                🤔 ไม่แน่ใจ
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 15px; text-align: center;">
+                            <button class="btn btn-outline" onclick="guessCorrect()" style="width: auto; padding: 10px 20px; font-size: 14px; background: linear-gradient(135deg, #a855f7, #ec4899); color: white; border: none;">
+                                🎯 รู้ได้ไง!
+                            </button>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+                        </div>
+
+                        <div id="historyBox" style="display: none; margin-top: 15px; max-height: 150px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+
+                <div id="gameFinished" style="display: none;">
+                    <div class="card" style="text-align: center;">
+                        <div id="finishIcon" style="width: 80px; height: 80px; background: linear-gradient(135deg, #fbbf24, #f59e0b); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px;">
+                            🏆
+                        </div>
+                        <h3 id="finishTitle" style="margin-bottom: 15px;">นู๋เลี่ยนทายว่า...</h3>
+                        <div class="result-box">
+                            <div id="finalGuess" style="font-size: 18px; color: #92400e;"></div>
+                        </div>
+                        <p id="finishMessage" style="color: #666; margin-bottom: 20px;">
+                            นู๋เลี่ยนถามไปทั้งหมด <span id="totalQuestions">0</span> คำถาม<br>
+                            ถูกมั้ยยย? 😄
+                        </p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button class="btn btn-blue" onclick="startGuessGame()">
+                                🔄 เล่นใหม่
+                            </button>
+                            <button class="btn btn-outline" onclick="resetGuessGame()">
+                                👁️ เฉลย
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 5: Choice Game -->
+            <div id="game-choice" class="game-content">
+                <div id="choiceIdle">
+                    <div class="card" style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #2dd4bf, #06b6d4); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px;">
+                            🛤️
+                        </div>
+                        <h3 style="margin-bottom: 10px;">พร้อมเล่นมั้ย?</h3>
+                        <p style="color: #666; margin-bottom: 20px;">
+                            เล่าเรื่องสั้น 5 ฉาก<br>
+                            เลือก A หรือ B แล้วดูว่าจะเจออะไร!
+                        </p>
+                        
+                        <div style="background: #ccfbf1; border-radius: 12px; padding: 15px; text-align: left; margin-bottom: 20px;">
+                            <p style="font-weight: 600; color: #0f766e; margin-bottom: 10px;">💡 กติกา</p>
+                            <ul style="color: #0f766e; font-size: 13px; padding-left: 20px;">
+                                <li>1 เรื่องมี 5 ฉาก</li>
+                                <li>เลือก A หรือ B เท่านั้น</li>
+                                <li>ทุกการเลือกมีผลต่อเนื้อเรื่อง</li>
+                                <li>ตอนจบสรุปผลสั้นๆ!</li>
+                            </ul>
+                        </div>
+
+                        <button class="btn btn-teal" onclick="startChoiceGame()">
+                            🚶 เริ่มเกม!
+                        </button>
+                    </div>
+                </div>
+
+                <div id="choicePlaying" style="display: none;">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div class="card-title" style="margin: 0;">🛤️ ฉากที่ <span id="sceneNum">1</span>/5</div>
+                            <span id="sceneSetting" style="font-size: 12px; background: #ccfbf1; color: #0f766e; padding: 4px 10px; border-radius: 10px;"></span>
+                        </div>
+                        
+                        <div class="story-box">
+                            <div id="storyText" class="story-text">กำลังโหลด...</div>
+                        </div>
+
+                        <p style="font-size: 13px; color: #666; margin-bottom: 10px; text-align: center;">เลือกทางของคุณ</p>
+
+                        <div class="choice-btns">
+                            <button class="choice-btn choice-a" onclick="makeChoice('A')">
+                                <span class="choice-badge">A</span>
+                                <span id="choiceAText">...</span>
+                            </button>
+                            <button class="choice-btn choice-b" onclick="makeChoice('B')">
+                                <span class="choice-badge">B</span>
+                                <span id="choiceBText">...</span>
+                            </button>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="choiceProgress" style="width: 20%; background: linear-gradient(135deg, #2dd4bf, #06b6d4);"></div>
+                        </div>
+
+                        <div id="choiceHistory" style="margin-top: 10px; text-align: center;"></div>
+                    </div>
+                </div>
+
+                <div id="choiceFinished" style="display: none;">
+                    <div class="card" style="text-align: center;">
+                        <div id="endingIcon" style="width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px;"></div>
+                        <h3 id="endingTitle" style="margin-bottom: 15px;"></h3>
+                        <div id="endingBox" class="ending-box">
+                            <div id="endingText" style="line-height: 1.6;"></div>
+                        </div>
+                        <p style="color: #666; margin: 15px 0;">
+                            การเลือกของคุณ: <span id="choicePath"></span>
+                        </p>
+                        <button class="btn btn-teal" onclick="startChoiceGame()">
+                            🔄 เล่นใหม่
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 6: Rock Paper Scissors -->
+            <div id="game-rps" class="game-content">
+                <div id="rpsIdle">
+                    <div class="card" style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f472b6, #ec4899); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px;">
+                            ✊
+                        </div>
+                        <h3 style="margin-bottom: 10px;">เป่ายิ้งฉุบกับนู๋เลี่ยน!</h3>
+                        <p style="color: #666; margin-bottom: 20px;">
+                            เล่น 5 รอบ<br>
+                            ถ้าแพ้ มีโทษสนุกๆ รออยู่! 😈
+                        </p>
+                        
+                        <div style="background: #fce7f3; border-radius: 12px; padding: 15px; text-align: left; margin-bottom: 20px;">
+                            <p style="font-weight: 600; color: #be185d; margin-bottom: 10px;">💡 กติกา</p>
+                            <ul style="color: #be185d; font-size: 13px; padding-left: 20px;">
+                                <li>เล่นทั้งหมด 5 รอบ</li>
+                                <li>นู๋เลี่ยนตัดสินใจก่อนคุณเสมอ (ไม่โกง!)</li>
+                                <li>ถ้าคุณแพ้ ต้องทำโทษที่สุ่มได้</li>
+                                <li>โทษสนุกๆ ไม่รุนแรง ไม่ยากเกินไป!</li>
+                            </ul>
+                        </div>
+
+                        <button class="btn btn-pink" onclick="startRPSGame()">
+                            ✊ เริ่มเล่น!
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rpsPlaying" style="display: none;">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div class="card-title" style="margin: 0;">✊ รอบที่ <span id="rpsRound">1</span>/5</div>
+                            <div style="font-size: 13px; background: #fce7f3; color: #be185d; padding: 4px 10px; border-radius: 10px;">
+                                คุณ <span id="rpsPlayerScore">0</span> - <span id="rpsNulianScore">0</span> นู๋เลี่ยน
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: center; align-items: center; gap: 30px; margin-bottom: 20px;">
+                            <div style="text-align: center;">
+                                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #60a5fa, #3b82f6); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; margin: 0 auto 8px;">
+                                    😊
+                                </div>
+                                <p style="font-size: 12px; color: #666;">คุณ</p>
+                            </div>
+                            <div style="font-size: 24px; font-weight: 700; color: #ff6b9d;">VS</div>
+                            <div style="text-align: center;">
+                                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #a855f7, #ec4899); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; margin: 0 auto 8px;">
+                                    👽
+                                </div>
+                                <p style="font-size: 12px; color: #666;">นู๋เลี่ยน</p>
+                            </div>
+                        </div>
+
+                        <div id="rpsNulianChoiceBox" style="background: #f3e8ff; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 15px; display: none;">
+                            <p style="font-size: 13px; color: #666; margin-bottom: 5px;">นู๋เลี่ยนเลือก...</p>
+                            <div id="rpsNulianChoiceEmoji" style="font-size: 50px;">❓</div>
+                        </div>
+
+                        <div id="rpsResultBox" style="background: #fce7f3; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 15px; display: none;">
+                            <p id="rpsResultText" style="font-weight: 600; color: #be185d;"></p>
+                        </div>
+
+                        <p style="font-size: 13px; color: #666; margin-bottom: 10px; text-align: center;">เลือกของคุณ</p>
+
+                        <div id="rpsButtons" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px;">
+                            <button class="btn" style="background: linear-gradient(135deg, #f472b6, #ec4899); color: white; font-size: 30px; padding: 20px;" onclick="playRPS('rock')">
+                                ✊
+                            </button>
+                            <button class="btn" style="background: linear-gradient(135deg, #60a5fa, #3b82f6); color: white; font-size: 30px; padding: 20px;" onclick="playRPS('paper')">
+                                ✋
+                            </button>
+                            <button class="btn" style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white; font-size: 30px; padding: 20px;" onclick="playRPS('scissors')">
+                                ✌️
+                            </button>
+                        </div>
+
+                        <button id="rpsNextBtn" class="btn btn-pink" style="display: none;" onclick="nextRPSRound()">
+                            ถัดไป ➡️
+                        </button>
+
+                        <div style="margin-top: 15px; text-align: center;">
+                            <button class="btn btn-outline" onclick="if(confirm('เริ่มเกมใหม่? คะแนนจะถูกรีเซ็ต')) startRPSGame()" style="width: auto; padding: 8px 20px; font-size: 13px;">
+                                🔄 เริ่มใหม่
+                            </button>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="rpsProgress" style="width: 20%; background: linear-gradient(135deg, #f472b6, #ec4899);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="rpsFinished" style="display: none;">
+                    <div class="card" style="text-align: center;">
+                        <div id="rpsFinishIcon" style="width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px;"></div>
+                        <h3 id="rpsFinishTitle" style="margin-bottom: 15px;"></h3>
+                        <p id="rpsFinishScore" style="color: #666; margin-bottom: 20px;"></p>
+                        
+                        <div id="rpsPunishmentBox" style="background: #fef3c7; border: 2px solid #fbbf24; border-radius: 12px; padding: 20px; margin-bottom: 20px; display: none;">
+                            <div style="font-size: 40px; margin-bottom: 10px;">😈</div>
+                            <p style="font-weight: 600; color: #92400e; margin-bottom: 10px;">โทษของคุณคือ...</p>
+                            <p id="rpsPunishmentText" style="color: #92400e; font-size: 16px;"></p>
+                        </div>
+
+                        <button class="btn btn-pink" onclick="startRPSGame()">
+                            🔄 เล่นใหม่
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="main-app">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-logo">👑</div>
+                    <div class="header-title">
+                        <h2>แดชบอร์ดแอดมิน</h2>
+                        <p>จัดการระบบ</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="logout()" title="ออกจากระบบ">🚪</button>
+                </div>
+            </div>
+
+            <!-- Admin Badge -->
+            <span class="user-badge admin">👑 แอดมิน</span>
+
+            <!-- Stats -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div class="stat-label">ผู้ใช้ทั้งหมด</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="bannedUsers">0</div>
+                    <div class="stat-label">ถูกแบน</div>
+                </div>
+            </div>
+
+            <!-- User List -->
+            <div class="card">
+                <div class="card-title">👥 รายชื่อผู้ใช้</div>
+                <div class="user-list" id="userList">
+                    <!-- Users will be loaded here -->
+                </div>
+            </div>
+
+            <!-- System Settings -->
+            <div class="card">
+                <div class="card-title">⚙️ ตั้งค่าระบบ</div>
+                <div style="margin-bottom: 15px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 8px;">โมเดล AI ที่ใช้งาน</label>
+                    <div class="model-badge" style="margin-bottom: 0;">
+                        🤖 <span id="adminCurrentModel">Gemini 2.5 Flash</span>
+                    </div>
+                </div>
+                <button class="btn btn-red" onclick="clearAllData()">
+                    🗑️ ล้างข้อมูลทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== FIREBASE STORAGE HELPERS (แก้ไขแล้ว) =====
+        async function getStorage(key) {
+            try {
+                const snapshot = await db.ref(key).once('value');
+                return snapshot.val();
+            } catch (e) {
+                console.error('getStorage error:', e);
+                return null;
+            }
+        }
+
+        async function setStorage(key, value) {
+            try {
+                await db.ref(key).set(value);
+                return true;
+            } catch (e) {
+                console.error('setStorage error:', e);
+                return false;
+            }
+        }
+
+        async function deleteStorage(key) {
+            try {
+                await db.ref(key).remove();
+                return true;
+            } catch (e) {
+                console.error('deleteStorage error:', e);
+                return false;
+            }
+        }
+
+        // ===== CONFIG =====
+        const STORAGE_KEYS = {
+            USERS: 'nulian_users'
+            // ไม่มี CURRENT_USER และ ADMIN_SESSION แล้ว - เก็บแค่ใน memory
+        };
+
+        const GEMINI_MODELS = [
+            { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash' },
+            { id: 'gemini-2.0-flash', name: 'Gemini 2.0 Flash' },
+            { id: 'gemini-2.5-flash-lite', name: 'Gemini 2.5 Flash Lite' },
+            { id: 'gemini-2.0-flash-lite', name: 'Gemini 2.0 Flash Lite' },
+            { id: 'gemma-3-27b-it', name: 'Gemma 3 27B' },
+            { id: 'gemma-3-12b-it', name: 'Gemma 3 12B' },
+            { id: 'gemma-3-4b-it', name: 'Gemma 3 4B' }
+        ];
+
+        const LUCKY_COLORS = [
+            { name: 'แดง', hex: '#EF4444', emoji: '🔴', meaning: 'เสริมพลัง ความกล้า' },
+            { name: 'ชมพู', hex: '#EC4899', emoji: '🩷', meaning: 'เสริมความรัก ความสุข' },
+            { name: 'ส้ม', hex: '#F97316', emoji: '🟠', meaning: 'เสริมความคิดสร้างสรรค์' },
+            { name: 'เหลือง', hex: '#EAB308', emoji: '🟡', meaning: 'เสริมโชคลาภ ความสำเร็จ' },
+            { name: 'เขียว', hex: '#22C55E', emoji: '🟢', meaning: 'เสริมสุขภาพ ความสดชื่น' },
+            { name: 'ฟ้า', hex: '#3B82F6', emoji: '🔵', meaning: 'เสริมความสงบ สติ' },
+            { name: 'น้ำเงิน', hex: '#1E40AF', emoji: '🔷', meaning: 'เสริมความมั่นคง' },
+            { name: 'ม่วง', hex: '#A855F7', emoji: '🟣', meaning: 'เสริมเสน่ห์ ความลึกลับ' },
+            { name: 'ขาว', hex: '#F3F4F6', emoji: '⚪', meaning: 'เสริมความบริสุทธิ์ โชคดี' },
+            { name: 'ดำ', hex: '#1F2937', emoji: '⚫', meaning: 'เสริมความมั่นใจ ความแข็งแกร่ง' },
+            { name: 'ทอง', hex: '#FFD700', emoji: '✨', meaning: 'เสริมความร่ำรวย' },
+            { name: 'เทา', hex: '#6B7280', emoji: '🔘', meaning: 'เสริมความเป็นกลาง' }
+        ];
+
+        const STORY_SETTINGS = [
+            'เดินป่าในป่าใหญ่', 'น้ำตกที่เขาใหญ่', 'ภูเขาชื่อดัง', 'ทะเลภูเก็ต', 'เกาะเสม็ด',
+            'เรือล่องแม่น้ำ', 'สวนสนุกชื่อดัง', 'งานวัดประจำปี', 'ตลาดนัดรถไฟ', 'คาเฟ่สุดฮิป',
+            'ร้านอาหารดัง', 'ฟิตเนสยามค่ำคืน', 'โรงเรียนเก่า', 'มหาลัยชื่อดัง', 'ออฟฟิศวันจันทร์',
+            'สนามบินสุวรรณภูมิ', 'รถไฟฟ้า BTS', 'รถทัวร์ข้ามจังหวัด', 'โรงแรมหรู', 'ซูเปอร์มาร์เก็ตตอนดึก'
+        ];
+
+        const THAI_FOODS = [
+            'ผัดไทย', 'ก๋วยเตี๋ยวเรือ', 'ก๋วยจั๊บ', 'บะหมี่เกี๊ยว', 'หมี่กรอบ', 'ผัดซีอิ๊ว', 'ราดหน้า',
+            'ขนมจีนน้ำยา', 'ขนมจีนแกงเขียวหวาน', 'บะหมี่หมูแดง', 'เย็นตาโฟ', 'ลูกชิ้นปลาน้ำใส',
+            'ก๋วยเตี๋ยวต้มยำ', 'ก๋วยเตี๋ยวคั่วไก่', 'ผัดหมี่โคราช', 'ข้าวผัด', 'ข้าวมันไก่',
+            'ข้าวหมูแดง', 'ข้าวหมูกรอบ', 'ข้าวขาหมู', 'ข้าวไข่เจียว', 'ข้าวผัดปู', 'ข้าวผัดกุ้ง',
+            'ข้าวผัดกระเพรา', 'ข้าวหน้าเป็ด', 'ต้มยำกุ้ง', 'ต้มข่าไก่', 'ต้มแซ่บ', 'ต้มจืดหมูสับ',
+            'แกงเขียวหวาน', 'แกงเผ็ด', 'แกงป่า', 'แกงส้ม', 'แกงจืด', 'แกงมัสมั่น', 'แกงพะแนง',
+            'ผัดกะเพรา', 'ผัดพริกแกง', 'ผัดผงกะหรี่', 'ผัดขี้เมา', 'ผัดน้ำมันหอย', 'ผัดคะน้าหมูกรอบ',
+            'ผัดเปรี้ยวหวาน', 'ส้มตำ', 'ไก่ทอด', 'หมูทอด', 'ลูกชิ้นทอด', 'ทอดมัน', 'ห่อหมก',
+            'ลาบ', 'น้ำตก', 'ยำวุ้นเส้น', 'ยำทะเล', 'ข้าวเหนียวมะม่วง', 'ทับทิมกรอบ', 'ลอดช่อง'
+        ];
+
+        // ===== ADMIN CONFIG =====
+        const ADMIN_CREDENTIALS = {
+            username: 'adminpeach',
+            password: 'peach777'
+        };
+
+        // ===== STATE =====
+        let apiKey = '';
+        let currentModelIndex = 0;
+        let currentUser = null;  // เก็บแค่ใน memory
+        let isAdmin = false;     // เก็บแค่ใน memory
+
+        // Game states
+        let jokeStyle = 'silly';
+        let foodFilters = { budget: 'unlimited', meal: 'lunch', spiciness: 'medium' };
+        let fortuneSettings = { topic: 'love', mode: 'light', shirtColor: 'red' };
+
+        // Guess game state
+        let guessQuestions = [];
+        let guessCurrentQuestion = '';
+        let guessTargetObject = '';
+
+        // Choice game state
+        let choiceScene = 1;
+        let choiceSetting = '';
+        let choiceHistory = [];
+        let storyMemory = '';
+        let mainCharacter = '';
+
+        // RPS game state
+        let rpsRound = 1;
+        let rpsPlayerScore = 0;
+        let rpsNulianScore = 0;
+        let rpsNulianChoice = '';
+
+        const RPS_PUNISHMENTS = [
+            'ปั่นฮูลาฮูป 5 รอบ แล้วถ่ายคลิปส่งมาให้ดู! 🚴',
+            'ดื่มน้ำ 1 แก้วใหญ่ๆ แบบไม่หยุดหายใจ! 💧',
+            'ส่งข้อความบอกรักคนที่แอบชอบ (หรือเพื่อนสนิทก็ได้) 💕',
+            'โพสต์สตอรี่ไอจีว่า "นู๋เลี่ยนเก่งที่สุด!" ติด 1 ชั่วโมง 📱',
+            'ทำท่าซูเปอร์ฮีโร่ ถ่ายรูปส่งมา! 🦸',
+            'ร้องเพลง Happy Birthday อัดคลิปส่งมา! 🎂',
+            'ส่งสติกเกอร์หัวใจ 10 ดวงให้เพื่อนในไลน์ 💝',
+            'ถ่ายรูป selfie ทำหน้าตลกส่งมา! 🤪',
+            'เขียนสเตตัสเฟซบุ๊กว่า "ฉันรักนู๋เลี่ยน" ติด 30 นาที 💘',
+            'ทำท่าเต้น TikTok อันนึง ถ่ายคลิปส่งมา! 💃',
+            'ส่งข้อความหาแม่ว่า "หนูรักแม่" พร้อมแคปหน้าจอส่งมา 👩',
+            'ถ่ายรูปถือของกินที่ชอบ แล้วบอกว่าอร่อยยังไง 📸',
+            'ส่งเสียงหัวเราะอัดคลิป 10 วินาทีมาให้ฟัง 😂',
+            'เขียนคำขอบคุณ 3 อย่างที่มีต่อตัวเอง ส่งมา! 🙏',
+            'ถ่ายวิดีโอบอกว่า "นู๋เลี่ยนเก่งมาก" 3 รอบติด! 🏆'
+        ];
+
+        // ===== INIT (แก้ไข - ไม่โหลด session จาก Firebase) =====
+        async function init() {
+            // ไม่ต้องโหลดอะไรจาก Firebase
+            // เริ่มต้นที่หน้า login เสมอ
+            currentUser = null;
+            isAdmin = false;
+            apiKey = '';
+        }
+
+        init();
+
+        // ===== LOGIN TABS =====
+        function switchLoginTab(tab) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+            
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('form-' + tab).classList.add('active');
+        }
+
+        function showRegister() {
+            document.getElementById('userLoginSection').style.display = 'none';
+            document.getElementById('userRegisterSection').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('userLoginSection').style.display = 'block';
+            document.getElementById('userRegisterSection').style.display = 'none';
+        }
+
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // ===== USER AUTH (แก้ไข - ไม่เก็บ session ใน Firebase) =====
+        async function userRegister() {
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const apiKeyInput = document.getElementById('regApiKey').value.trim();
+
+            if (!username || !email || !password || !apiKeyInput) {
+                showError('กรุณากรอกข้อมูลให้ครบทุกช่อง', 'regError');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                showError('กรุณากรอกข้อมูลให้ครบทุกช่อง', 'regError');
+                return;
+            }
+
+            const users = await getStorage(STORAGE_KEYS.USERS) || [];
+            if (users.find(u => u.email === email)) {
+                showError('อีเมลนี้ถูกใช้งานแล้ว', 'regError');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now().toString(),
+                username,
+                email,
+                password,
+                apiKey: apiKeyInput,
+                banned: false,
+                banReason: '',
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            await setStorage(STORAGE_KEYS.USERS, users);
+
+            // เก็บแค่ใน memory ไม่เก็บใน Firebase
+            currentUser = newUser;
+            apiKey = apiKeyInput;
+
+            showSuccess('สมัครสมาชิกสำเร็จ! กำลังเข้าสู่ระบบ...', 'regError');
+            setTimeout(() => showMainApp(), 1000);
+        }
+
+        async function userLogin() {
+            const email = document.getElementById('userEmail').value.trim();
+            const password = document.getElementById('userPassword').value;
+            const apiKeyInput = document.getElementById('userApiKey').value.trim();
+
+            if (!email || !password || !apiKeyInput) {
+                showError('กรุณากรอกข้อมูลให้ครบทุกช่อง', 'userError');
+                return;
+            }
+
+            const users = await getStorage(STORAGE_KEYS.USERS) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                showError('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'userError');
+                return;
+            }
+
+            if (user.banned) {
+                showError(`บัญชีของคุณถูกแบน${user.banReason ? `: ${user.banReason}` : ''}`, 'userError');
+                return;
+            }
+
+            // เก็บแค่ใน memory ไม่เก็บใน Firebase
+            user.apiKey = apiKeyInput;
+            currentUser = user;
+            apiKey = apiKeyInput;
+
+            showMainApp();
+        }
+
+        // ===== ADMIN AUTH (แก้ไข - ไม่เก็บ session ใน Firebase) =====
+        async function adminLogin() {
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                isAdmin = true;  // เก็บแค่ใน memory
+                showAdminDashboard();
+            } else {
+                showError('ชื่อผู้ใช้หรือรหัสผ่านแอดมินไม่ถูกต้อง', 'adminError');
+            }
+        }
+
+        // ===== UI HELPERS =====
+        function showError(msg, id) {
+            document.getElementById(id).innerHTML = `<div class="error">${msg}</div>`;
+        }
+
+        function showSuccess(msg, id) {
+            document.getElementById(id).innerHTML = `<div class="success">${msg}</div>`;
+        }
+
+        async function copyText(elementId) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            const text = element.innerText;
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('คัดลอกแล้ว! 📋');
+            } catch (err) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('คัดลอกแล้ว! 📋');
+            }
+        }
+
+        function showMainApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            document.getElementById('adminDashboard').style.display = 'none';
+            
+            document.getElementById('welcomeText').textContent = `ยินดีต้อนรับ, ${currentUser.username}!`;
+            document.getElementById('userBadge').textContent = `👤 ${currentUser.username}`;
+            updateModelBadge();
+        }
+
+        async function showAdminDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'block';
+            
+            await loadAdminStats();
+            await loadUserList();
+        }
+
+        function logout() {
+            // ล้างแค่ใน memory ไม่ต้องลบจาก Firebase
+            currentUser = null;
+            isAdmin = false;
+            apiKey = '';
+            location.reload();
+        }
+
+        function updateModelBadge() {
+            document.getElementById('currentModel').textContent = GEMINI_MODELS[currentModelIndex].name;
+        }
+
+        // ===== ADMIN FUNCTIONS (ยังใช้ Firebase ปกติ) =====
+        async function loadAdminStats() {
+            const users = await getStorage(STORAGE_KEYS.USERS) || [];
+            const bannedCount = users.filter(u => u.banned).length;
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('bannedUsers').textContent = bannedCount;
+        }
+
+        async function loadUserList() {
+            const listEl = document.getElementById('userList');
+            const users = await getStorage(STORAGE_KEYS.USERS) || [];
+            
+            if (users.length === 0) {
+                listEl.innerHTML = '<p style="text-align: center; color: #888;">ยังไม่มีผู้ใช้</p>';
+                return;
+            }
+
+            listEl.innerHTML = users.map(user => `
+                <div class="user-item ${user.banned ? 'banned' : ''}">
+                    <div class="user-info">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-details">
+                            <div class="user-name">
+                                ${user.username}
+                                ${user.banned ? '<span class="badge badge-banned">ถูกแบน</span>' : ''}
+                            </div>
+                            <div class="user-email">📧 ${user.email}</div>
+                            <div class="user-password">🔑 ${user.password}</div>
+                            ${user.banned && user.banReason ? `<div class="ban-reason">🚫 ${user.banReason}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        ${user.banned 
+                            ? `<button class="btn-small" style="background: #22c55e; color: white;" onclick="unbanUser('${user.id}')">ปลดแบน</button>`
+                            : `<button class="btn-small" style="background: #ef4444; color: white;" onclick="banUser('${user.id}')">แบน</button>`
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function banUser(userId) {
+            const reason = prompt('ระบุเหตุผลที่แบนผู้ใช้นี้ (ผู้ใช้จะเห็นเหตุผลนี้):', '');
+            const users = await getStorage(STORAGE_KEYS.USERS) || [];
+            const user = users.find(u => u.id == userId);
+            if (user) {
+                user.banned = true;
+                user.banReason = (reason || '').trim();
+                await setStorage(STORAGE_KEYS.USERS, users);
+                loadAdminStats();
+                loadUserList();
+            }
+        }
+
+        async function unbanUser(userId) {
+            const users = await getStorage(STORAGE_KEYS.USERS) || [];
+            const user = users.find(u => u.id == userId);
+            if (user) {
+                user.banned = false;
+                user.banReason = '';
+                await setStorage(STORAGE_KEYS.USERS, users);
+                loadAdminStats();
+                loadUserList();
+            }
+        }
+
+        async function clearAllData() {
+            if (!confirm('คุณแน่ใจหรือไม่ว่าต้องการล้างข้อมูลทั้งหมด? การกระทำนี้ไม่สามารถย้อนกลับได้')) return;
+            
+            await setStorage(STORAGE_KEYS.USERS, []);
+            loadAdminStats();
+            loadUserList();
+            alert('ล้างข้อมูลเรียบร้อยแล้ว');
+        }
+
+        // ===== API =====
+        async function callGemini(prompt) {
+            let triedModels = new Set();
+            
+            while (triedModels.size < GEMINI_MODELS.length) {
+                const model = GEMINI_MODELS[currentModelIndex];
+                triedModels.add(currentModelIndex);
+
+                try {
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model.id}:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { temperature: 0.9, maxOutputTokens: 2048 }
+                        })
+                    });
+
+                    const data = await res.json();
+
+                    if (!res.ok) {
+                        if (data.error?.code === 429) {
+                            currentModelIndex = (currentModelIndex + 1) % GEMINI_MODELS.length;
+                            updateModelBadge();
+                            continue;
+                        }
+                        throw new Error(data.error?.message);
+                    }
+
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                } catch (e) {
+                    if (triedModels.size >= GEMINI_MODELS.length) throw e;
+                    currentModelIndex = (currentModelIndex + 1) % GEMINI_MODELS.length;
+                    updateModelBadge();
+                }
+            }
+            throw new Error('โมเดลทั้งหมดหมดโควต้า');
+        }
+
+        // ===== GAME SWITCHER =====
+        function switchGame(game) {
+            document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.game-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.closest('.game-tab').classList.add('active');
+            document.getElementById('game-' + game).classList.add('active');
+        }
+
+        // ===== GAME 1: JOKE =====
+        function selectStyle(btn, style) {
+            document.querySelectorAll('#game-joke .btn-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            jokeStyle = style;
+        }
+
+        function randomTopic() {
+            const topics = ['แมว', 'หมา', 'อาหาร', 'การบ้าน', 'ความรัก', 'เพื่อน', 'ครอบครัว', 'การทำงาน', 'รถไฟฟ้า', 'อากาศ', 'การเล่นเกม', 'โซเชียลมีเดีย'];
+            document.getElementById('jokeTopic').value = topics[Math.floor(Math.random() * topics.length)];
+        }
+
+        async function generateJoke() {
+            const topic = document.getElementById('jokeTopic').value.trim() || 'เรื่องสุ่ม';
+            const styleMap = { silly: 'กวน', deadpan: 'หน้าตาย', twist: 'หักมุม', cringe: 'เสี่ยว' };
+            
+            const btn = document.getElementById('jokeBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner">🌀</span> กำลังคิด...';
+
+            try {
+                const prompt = `เขียนเรื่องตลกสั้นๆ 1-4 ย่อหน้า เกี่ยวกับ "${topic}" ในแนว${styleMap[jokeStyle]} ภาษาไทย ไม่เหยียดหรือรุนแรง`;
+                const joke = await callGemini(prompt);
+                
+                document.getElementById('jokeResult').innerHTML = `
+                    <div class="card">
+                        <div class="card-title">😄 เรื่องตลกของคุณ</div>
+                        <div id="jokeText" style="background: #fce7f3; padding: 15px; border-radius: 12px; margin-bottom: 15px; line-height: 1.6;">${joke.replace(/\n/g, '<br>')}</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button class="btn btn-pink" onclick="generateJoke()">🔄 สร้างใหม่</button>
+                            <button class="btn btn-outline" onclick="copyText('jokeText')">📋 คัดลอก</button>
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                alert('เกิดข้อผิดพลาด: ' + e.message);
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = '✨ สร้างเรื่องตลก';
+        }
+
+        // ===== GAME 2: FOOD =====
+        function selectOption(btn, type, value) {
+            const container = btn.parentElement;
+            container.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            if (type === 'topic' || type === 'mode') {
+                fortuneSettings[type] = value;
+            } else {
+                foodFilters[type] = value;
+            }
+        }
+
+        function selectShirtColor(btn, color) {
+            const container = btn.parentElement;
+            container.querySelectorAll('.color-btn').forEach(b => {
+                b.classList.remove('selected');
+                b.style.border = '3px solid transparent';
+            });
+            btn.classList.add('selected');
+            btn.style.border = '3px solid #ff6b9d';
+            fortuneSettings.shirtColor = color;
+        }
+
+        async function generateFood() {
+            const randomFood = THAI_FOODS[Math.floor(Math.random() * THAI_FOODS.length)];
+            
+            const btn = document.getElementById('foodBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner">🌀</span> กำลังสุ่ม...';
+
+            try {
+                const prompt = `แนะนำเมนูอาหารไทย: "${randomFood}" สำหรับมื้อ${foodFilters.meal} งบ${foodFilters.budget} ความเผ็ด${foodFilters.spiciness} 
+ตอบในรูปแบบ JSON: {"name": "${randomFood}", "reason": "เหตุผลสั้นๆ สนุกๆ 1-2 ประโยค"}`;
+                
+                const response = await callGemini(prompt);
+                const match = response.match(/\{[\s\S]*\}/);
+                const data = match ? JSON.parse(match[0]) : { name: randomFood, reason: 'ลองดูสิ! อร่อยแน่นอน 😋' };
+
+                document.getElementById('foodResult').innerHTML = `
+                    <div class="card">
+                        <div class="card-title">🍽️ เมนูที่แนะนำ</div>
+                        <div class="result-box">
+                            <div class="result-title">${data.name}</div>
+                            <div class="result-desc">${data.reason}</div>
+                        </div>
+                        <div class="action-btns">
+                            <button class="btn btn-orange" onclick="generateFood()">🔄 ใหม่</button>
+                            <button class="btn btn-outline" onclick="rejectFood()">😕 ไม่เอา</button>
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                document.getElementById('foodResult').innerHTML = `
+                    <div class="card">
+                        <div class="result-box">
+                            <div class="result-title">${randomFood}</div>
+                            <div class="result-desc">สุ่มมาให้แล้ว ลองดู! 😋</div>
+                        </div>
+                        <div class="action-btns">
+                            <button class="btn btn-orange" onclick="generateFood()">🔄 ใหม่</button>
+                            <button class="btn btn-outline" onclick="rejectFood()">😕 ไม่เอา</button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = '🎲 สุ่มเมนู!';
+        }
+
+        function rejectFood() {
+            const messages = ['ไม่เอาหรอ? งั้นลองใหม่! 😅', 'ยังไม่ถูกใจ? ไม่เป็นไร ลองอีก! 🤔', 'เอ๊ะ! ครั้งนี้ต้องโดนแน่! 😏'];
+            alert(messages[Math.floor(Math.random() * messages.length)]);
+            generateFood();
+        }
+
+        // ===== GAME 3: FORTUNE =====
+        async function generateFortune() {
+            const topicMap = { work: 'งาน', money: 'เงิน', love: 'ความรัก', luck: 'โชคลาภ' };
+            const modeMap = { light: 'ฮาเบาๆ', intense: 'ฮาจัดๆ', 'dark-humor': 'ตลกร้าย' };
+            const luckyColor = LUCKY_COLORS[Math.floor(Math.random() * LUCKY_COLORS.length)];
+            
+            const btn = document.getElementById('fortuneBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner">🌀</span> กำลังทำนาย...';
+
+            try {
+                const prompt = `ทำนายดวงเรื่อง${topicMap[fortuneSettings.topic]} แบบ${modeMap[fortuneSettings.mode]} (เน้นความบันเทิง ไม่จริงจัง)
+ตอบในรูปแบบ JSON: {"prediction": "คำทำนายสั้นๆ 2-3 ประโยค", "advice": "คำแนะนำ 1 ข้อ", "luckyNumbers": [เลขสุ่ม 2-3 ตัว], "accuracy": สุ่มเลข 50-99}`;
+                
+                const response = await callGemini(prompt);
+                const match = response.match(/\{[\s\S]*\}/);
+                const data = match ? JSON.parse(match[0]) : { prediction: 'วันนี้ดวงดี!', advice: 'อย่าลืมยิ้มรับวันใหม่', luckyNumbers: [7, 8, 9], accuracy: 75 };
+
+                document.getElementById('fortuneResult').innerHTML = `
+                    <div class="card">
+                        <div class="card-title">🔮 ผลการทำนาย</div>
+                        <div style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff); padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                            <p style="color: #6b21a8; line-height: 1.6;">${data.prediction}</p>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <p style="font-size: 13px; color: #666; margin-bottom: 5px;">💡 คำแนะนำ</p>
+                            <p>${data.advice}</p>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <p style="font-size: 13px; color: #666; margin-bottom: 8px;">👕 สีเสื้อมงคลประจำวัน</p>
+                            <div class="lucky-color">
+                                <div class="color-circle" style="background: ${luckyColor.hex};"></div>
+                                <div>
+                                    <span style="font-weight: 600;">${luckyColor.emoji} ${luckyColor.name}</span>
+                                    <p style="font-size: 12px; color: #666;">${luckyColor.meaning}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <p style="font-size: 13px; color: #666; margin-bottom: 8px;">🎰 เลขนำโชค</p>
+                            <div class="lucky-numbers">
+                                ${data.luckyNumbers.map(n => `<div class="lucky-number">${n}</div>`).join('')}
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.5); padding: 12px; border-radius: 10px;">
+                            <span style="font-size: 13px; color: #666;">ระดับความแม่น</span>
+                            <span style="font-size: 24px; font-weight: 700; color: ${data.accuracy >= 80 ? '#22c55e' : data.accuracy >= 60 ? '#f59e0b' : '#f97316'};">${data.accuracy}%</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                            <button class="btn btn-purple" onclick="generateFortune()">🔄 ทำนายใหม่</button>
+                            <button class="btn btn-outline" onclick="shareFortune('${data.prediction}', '${data.advice}', '${data.luckyNumbers.join(', ')}', '${luckyColor.name}', ${data.accuracy})">📤 แชร์</button>
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                alert('เกิดข้อผิดพลาด: ' + e.message);
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = '🔮 ทำนายดวง';
+        }
+
+        function shareFortune(prediction, advice, numbers, color, accuracy) {
+            const text = `🔮 ดูดวงกับนู๋เลี่ยนพาเพลิน\n\n${prediction}\n\nคำแนะนำ: ${advice}\n\nเลขนำโชค: ${numbers}\n\nสีเสื้อมงคล: ${color}\n\nความแม่น: ${accuracy}%`;
+            navigator.clipboard.writeText(text).then(() => alert('คัดลอกคำทำนายแล้ว! 📋'));
+        }
+
+        function drawDailyCard() {
+            const cards = ['🌟', '☀️', '🌙', '⭐', '🔥', '💧', '🌿', '💎', '🦋', '🌈', '🦁', '🦉', '🐉', '🦄', '🌺', '🍀', '⚡', '🌊', '🌀', '✨'];
+            const card = cards[Math.floor(Math.random() * cards.length)];
+            document.getElementById('dailyCard').innerHTML = `
+                <div style="font-size: 80px; margin-bottom: 10px;">${card}</div>
+                <p style="color: #666;">ไพ่ประจำวันของคุณวันนี้!</p>
+            `;
+        }
+
+        // ===== GAME 4: GUESS OBJECT (16 Questions) =====
+        async function startGuessGame() {
+            document.getElementById('gameIdle').style.display = 'none';
+            document.getElementById('gamePlaying').style.display = 'block';
+            document.getElementById('gameFinished').style.display = 'none';
+            
+            guessQuestions = [];
+            guessTargetObject = '';
+            updateGuessUI();
+            
+            try {
+                const prompt = `เริ่มเกมทายของในมือ (20 Questions) โดยนู๋เลี่ยน
+ผู้เล่นคิดของ 1 อย่างที่ถืออยู่หรืออยู่ใกล้ตัว
+ถามคำถามแรกแบบตัดตัวเลือกครึ่งหนึ่ง เช่น "เป็นสิ่งมีชีวิตมั้ย?" "เป็นอาหารที่กินได้มั้ย?" "เป็นของใช้ในบ้านมั้ย?" "เป็นของที่เอาไว้ใช้งานมั้ย?" "เป็นสิ่งของที่ใหญ่กว่าฝ่ามือมั้ย?" เป็นต้น
+คำถามต้องตอบได้แค่ ใช่/ไม่ใช่/ไม่แน่ใจ เท่านั้น
+เรียกผู้เล่นว่า "คุณ" เท่านั้น อย่าใช้คำว่า "ผู้เล่น"
+ตอบเฉพาะคำถาม ไม่ต้องอธิบายเพิ่ม`;
+                
+                guessCurrentQuestion = await callGemini(prompt);
+                document.getElementById('questionText').textContent = guessCurrentQuestion;
+            } catch (e) {
+                document.getElementById('questionText').textContent = 'ของที่คุณคิด เป็นสิ่งมีชีวิตมั้ย?';
+            }
+        }
+
+        async function answerQuestion(answer) {
+            guessQuestions.push({ question: guessCurrentQuestion, answer });
+            updateGuessUI();
+
+            document.getElementById('questionText').innerHTML = '<span class="spinner">🌀</span> นู๋เลี่ยนกำลังคิด...';
+            
+            try {
+                const history = guessQuestions.map(q => `Q: ${q.question}\nA: ${q.answer === 'yes' ? 'ใช่' : q.answer === 'no' ? 'ไม่ใช่' : 'ไม่แน่ใจ'}`).join('\n');
+                
+                // ถ้าครบ 16 คำถาม ให้ทายเลย
+                if (guessQuestions.length >= 16) {
+                    await makeFinalGuess(false);
+                    return;
+                }
+                
+                const prompt = `เกมทายของในมือ (20 Questions) โดยนู๋เลี่ยน
+ประวัติคำถามและคำตอบ:
+${history}
+
+จากข้อมูลที่มี ถ้านู๋เลี่ยนมั่นใจว่ารู้คำตอบ (confidence >= 70%) ให้ตอบในรูปแบบ: "นู๋เลี่ยนคิดว่าของที่คุณคิดไว้คือ [ชื่อของ]"
+ถ้ายังไม่มั่นใจ ให้ถามคำถามต่อไปแบบตัดตัวเลือกครึ่งหนึ่ง เช่น "เป็นสัตว์เลี้ยงลูกด้วยนมมั้ย?" "เป็นพืชมั้ย?" "เป็นของที่กินได้มั้ย?" "เป็นของที่ใหญ่กว่าฝ่ามือมั้ย?" "เป็นของที่มีไฟฟ้ามั้ย?" "เป็นของที่ใช้ในห้องครัวมั้ย?" เป็นต้น
+คำถามต้องตอบได้แค่ ใช่/ไม่ใช่/ไม่แน่ใจ เท่านั้น
+เรียกผู้เล่นว่า "คุณ" เท่านั้น อย่าใช้คำว่า "ผู้เล่น"
+ตอบเฉพาะคำถามหรือคำตอบสุดท้าย`;
+                
+                const response = await callGemini(prompt);
+                
+                // ถ้านู๋เลี่ยนมั่นใจและทายคำตอบ
+                if (response.includes('นู๋เลี่ยนคิดว่าของที่คุณคิดไว้คือ') || response.includes('นู๋เลี่ยนว่า')) {
+                    guessTargetObject = response;
+                    document.getElementById('gamePlaying').style.display = 'none';
+                    document.getElementById('gameFinished').style.display = 'block';
+                    
+                    const praiseMessages = [
+                        'นู๋เลี่ยนเก่งปะล่ะ! 😎',
+                        'นู๋เลี่ยนเทพไม่เบา! 🔥',
+                        'นู๋เลี่ยนฉลาดมากกก! 🧠',
+                        'นู๋เลี่ยนทายเก่งจัง! ✨',
+                        'นู๋เลี่ยนเจ๋งสุดๆ! 🌟'
+                    ];
+                    
+                    document.getElementById('finishIcon').style.background = 'linear-gradient(135deg, #a855f7, #ec4899)';
+                    document.getElementById('finishIcon').innerHTML = '😎';
+                    document.getElementById('finishTitle').textContent = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+                    document.getElementById('finalGuess').textContent = response;
+                    document.getElementById('finishMessage').innerHTML = `นู๋เลี่ยนถามไปทั้งหมด <span id="totalQuestions">${guessQuestions.length}</span> คำถาม<br>เก่งมั้ยยย? 😏`;
+                    return;
+                }
+                
+                guessCurrentQuestion = response;
+                document.getElementById('questionText').textContent = guessCurrentQuestion;
+            } catch (e) {
+                document.getElementById('questionText').textContent = 'นู๋เลี่ยนคิดว่าเป็นของใช้ในบ้านมั้ย?';
+            }
+        }
+
+        async function guessCorrect() {
+            // นู๋เลี่ยนทายถูก! ผู้เล่นกด "รู้ได้ไง"
+            document.getElementById('gamePlaying').style.display = 'none';
+            document.getElementById('gameFinished').style.display = 'block';
+            
+            const praiseMessages = [
+                'นู๋เลี่ยนเก่งปะล่ะ! 😎',
+                'นู๋เลี่ยนเทพไม่เบา! 🔥',
+                'นู๋เลี่ยนฉลาดมากกก! 🧠',
+                'นู๋เลี่ยนทายเก่งจัง! ✨',
+                'นู๋เลี่ยนเจ๋งสุดๆ! 🌟'
+            ];
+            
+            document.getElementById('finishIcon').style.background = 'linear-gradient(135deg, #a855f7, #ec4899)';
+            document.getElementById('finishIcon').innerHTML = '😎';
+            document.getElementById('finishTitle').textContent = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+            document.getElementById('finalGuess').textContent = 'นู๋เลี่ยนทายถูก! คุณคิดของอะไรบอกหน่อยสิ~';
+            document.getElementById('finishMessage').innerHTML = `นู๋เลี่ยนถามไปทั้งหมด <span id="totalQuestions">${guessQuestions.length}</span> คำถาม<br>เก่งมั้ยยย? 😏`;
+        }
+
+        async function makeFinalGuess(playerWon) {
+            document.getElementById('gamePlaying').style.display = 'none';
+            document.getElementById('gameFinished').style.display = 'block';
+            
+            try {
+                const history = guessQuestions.map(q => `Q: ${q.question}\nA: ${q.answer === 'yes' ? 'ใช่' : q.answer === 'no' ? 'ไม่ใช่' : 'ไม่แน่ใจ'}`).join('\n');
+                const prompt = `เกมทายของในมือ โดยนู๋เลี่ยน - ตอบสุดท้าย
+ประวัติคำถามและคำตอบ:
+${history}
+
+จากคำตอบทั้งหมด ทายว่าของที่คุณคิดไว้คืออะไร
+เรียกผู้เล่นว่า "คุณ" เท่านั้น
+ตอบในรูปแบบ: "นู๋เลี่ยนคิดว่าของที่คุณคิดไว้คือ [ชื่อของ]"`;
+                
+                const guess = await callGemini(prompt);
+                guessTargetObject = guess;
+                
+                // ผู้เล่นชนะ (ไม่กดรู้ได้ไง จนครบ 16 คำถาม)
+                const winMessages = [
+                    'คุณเก่งมาก! นู๋เลี่ยนทายไม่ถูกซะที! 🎉',
+                    'คุณเจ๋งสุดๆ! หลอกนู๋เลี่ยนได้ด้วย! 🌟',
+                    'คุณฉลาดมาก! นู๋เลี่ยนแพ้แล้ว! 🏆',
+                    'คุณชนะแล้ว! นู๋เลี่ยนยอมแพ้! 🎊'
+                ];
+                
+                document.getElementById('finishIcon').style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                document.getElementById('finishIcon').innerHTML = '🏆';
+                document.getElementById('finishTitle').textContent = winMessages[Math.floor(Math.random() * winMessages.length)];
+                document.getElementById('finalGuess').textContent = guess;
+                document.getElementById('finishMessage').innerHTML = `นู๋เลี่ยนถามไปทั้งหมด <span id="totalQuestions">${guessQuestions.length}</span> คำถาม<br>ถูกมั้ยยย? 😄`;
+            } catch (e) {
+                document.getElementById('finalGuess').textContent = 'นู๋เลี่ยนคิดว่าของที่คุณคิดไว้คือ... โทรศัพท์มือถือ! 📱';
+                document.getElementById('totalQuestions').textContent = guessQuestions.length;
+            }
+        }
+
+        function updateGuessUI() {
+            document.getElementById('questionNum').textContent = guessQuestions.length + 1;
+            document.getElementById('progressBar').style.width = `${(guessQuestions.length / 16) * 100}%`;
+            
+            if (guessQuestions.length > 0) {
+                document.getElementById('historyBox').innerHTML = guessQuestions.map((q, i) => `
+                    <div style="display: flex; justify-content: space-between; padding: 8px; background: rgba(255,255,255,0.5); border-radius: 8px; margin-bottom: 5px; font-size: 13px;">
+                        <span><b>#${i+1}</b> ${q.question}</span>
+                        <span>${q.answer === 'yes' ? '✅ ใช่' : q.answer === 'no' ? '❌ ไม่ใช่' : '🤔 ไม่แน่ใจ'}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleHistory() {
+            const box = document.getElementById('historyBox');
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function resetGuessGame() {
+            document.getElementById('gameIdle').style.display = 'block';
+            document.getElementById('gamePlaying').style.display = 'none';
+            document.getElementById('gameFinished').style.display = 'none';
+            guessQuestions = [];
+            guessTargetObject = '';
+        }
+
+        // ===== GAME 5: ROCK PAPER SCISSORS =====
+        function startRPSGame() {
+            rpsRound = 1;
+            rpsPlayerScore = 0;
+            rpsNulianScore = 0;
+            rpsNulianChoice = '';
+            
+            document.getElementById('rpsIdle').style.display = 'none';
+            document.getElementById('rpsPlaying').style.display = 'block';
+            document.getElementById('rpsFinished').style.display = 'none';
+            
+            // รีเซ็ต UI ให้เหมือนตอนเริ่มเกมใหม่
+            document.getElementById('rpsButtons').style.display = 'grid';
+            document.getElementById('rpsNulianChoiceBox').style.display = 'none';
+            document.getElementById('rpsNulianChoiceEmoji').textContent = '❓';
+            document.getElementById('rpsResultBox').style.display = 'none';
+            document.getElementById('rpsResultText').textContent = '';
+            document.getElementById('rpsNextBtn').style.display = 'none';
+            
+            updateRPSUI();
+            generateNulianChoice();
+        }
+
+        function generateNulianChoice() {
+            const choices = ['rock', 'paper', 'scissors'];
+            rpsNulianChoice = choices[Math.floor(Math.random() * choices.length)];
+        }
+
+        function updateRPSUI() {
+            document.getElementById('rpsRound').textContent = rpsRound;
+            document.getElementById('rpsPlayerScore').textContent = rpsPlayerScore;
+            document.getElementById('rpsNulianScore').textContent = rpsNulianScore;
+            document.getElementById('rpsProgress').style.width = (rpsRound * 20) + '%';
+        }
+
+        function playRPS(playerChoice) {
+            const choiceEmojis = { rock: '✊', paper: '✋', scissors: '✌️' };
+            const choiceNames = { rock: 'ค้อน', paper: 'กระดาษ', scissors: 'กรรไกร' };
+            
+            document.getElementById('rpsButtons').style.display = 'none';
+            document.getElementById('rpsNulianChoiceBox').style.display = 'block';
+            document.getElementById('rpsNulianChoiceEmoji').textContent = choiceEmojis[rpsNulianChoice];
+            
+            let result = '';
+            let resultText = '';
+            
+            if (playerChoice === rpsNulianChoice) {
+                result = 'draw';
+                resultText = `เสมอ! คุณและนู๋เลี่ยนออก ${choiceNames[playerChoice]} 🤝`;
+            } else if (
+                (playerChoice === 'rock' && rpsNulianChoice === 'scissors') ||
+                (playerChoice === 'paper' && rpsNulianChoice === 'rock') ||
+                (playerChoice === 'scissors' && rpsNulianChoice === 'paper')
+            ) {
+                result = 'win';
+                resultText = `คุณชนะ! ${choiceNames[playerChoice]} ชนะ ${choiceNames[rpsNulianChoice]} 🎉`;
+                rpsPlayerScore++;
+            } else {
+                result = 'lose';
+                resultText = `คุณแพ้! ${choiceNames[rpsNulianChoice]} ชนะ ${choiceNames[playerChoice]} 😈`;
+                rpsNulianScore++;
+            }
+            
+            document.getElementById('rpsResultBox').style.display = 'block';
+            document.getElementById('rpsResultText').textContent = resultText;
+            
+            if (rpsRound < 5) {
+                document.getElementById('rpsNextBtn').style.display = 'block';
+            } else {
+                setTimeout(showRPSResult, 1500);
+            }
+            
+            updateRPSUI();
+        }
+
+        function nextRPSRound() {
+            rpsRound++;
+            generateNulianChoice();
+            updateRPSUI();
+            
+            document.getElementById('rpsButtons').style.display = 'grid';
+            document.getElementById('rpsNulianChoiceBox').style.display = 'none';
+            document.getElementById('rpsResultBox').style.display = 'none';
+            document.getElementById('rpsNextBtn').style.display = 'none';
+        }
+
+        function showRPSResult() {
+            document.getElementById('rpsPlaying').style.display = 'none';
+            document.getElementById('rpsFinished').style.display = 'block';
+            
+            const finishIcon = document.getElementById('rpsFinishIcon');
+            const finishTitle = document.getElementById('rpsFinishTitle');
+            const finishScore = document.getElementById('rpsFinishScore');
+            const punishmentBox = document.getElementById('rpsPunishmentBox');
+            
+            if (rpsPlayerScore > rpsNulianScore) {
+                finishIcon.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                finishIcon.innerHTML = '🏆';
+                finishTitle.textContent = 'คุณชนะนู๋เลี่ยน! 🎉';
+                finishScore.textContent = `สกอร์: คุณ ${rpsPlayerScore} - ${rpsNulianScore} นู๋เลี่ยน`;
+                punishmentBox.style.display = 'none';
+            } else if (rpsPlayerScore < rpsNulianScore) {
+                finishIcon.style.background = 'linear-gradient(135deg, #f472b6, #ec4899)';
+                finishIcon.innerHTML = '😈';
+                finishTitle.textContent = 'นู๋เลี่ยนชนะ! คุณแพ้แล้ว!';
+                finishScore.textContent = `สกอร์: คุณ ${rpsPlayerScore} - ${rpsNulianScore} นู๋เลี่ยน`;
+                punishmentBox.style.display = 'block';
+                const punishment = RPS_PUNISHMENTS[Math.floor(Math.random() * RPS_PUNISHMENTS.length)];
+                document.getElementById('rpsPunishmentText').textContent = punishment;
+            } else {
+                finishIcon.style.background = 'linear-gradient(135deg, #fbbf24, #f59e0b)';
+                finishIcon.innerHTML = '🤝';
+                finishTitle.textContent = 'เสมอกัน!';
+                finishScore.textContent = `สกอร์: คุณ ${rpsPlayerScore} - ${rpsNulianScore} นู๋เลี่ยน`;
+                punishmentBox.style.display = 'none';
+            }
+        }
+
+        // ===== GAME 6: CHOICE GAME =====
+        async function startChoiceGame() {
+            document.getElementById('choiceIdle').style.display = 'none';
+            document.getElementById('choicePlaying').style.display = 'block';
+            document.getElementById('choiceFinished').style.display = 'none';
+            
+            choiceScene = 1;
+            choiceSetting = STORY_SETTINGS[Math.floor(Math.random() * STORY_SETTINGS.length)];
+            choiceHistory = [];
+            storyMemory = '';
+            mainCharacter = '';
+            
+            await generateScene();
+        }
+
+        async function generateScene() {
+            document.getElementById('sceneNum').textContent = choiceScene;
+            document.getElementById('sceneSetting').textContent = choiceSetting;
+            document.getElementById('choiceProgress').style.width = `${(choiceScene / 5) * 100}%`;
+            
+            document.getElementById('storyText').innerHTML = '<span class="spinner">🌀</span> กำลังเล่าเรื่อง...';
+            
+            try {
+                let prompt = '';
+                
+                if (choiceScene === 1) {
+                    prompt = `สร้างเกมเลือกทาง "เลือกทางไหนกันดีนะ?" ฉากที่ 1/5
+สถานการณ์หลัก: ${choiceSetting}
+
+กติกาสำคัญ:
+- นี่คือฉากแรก ต้องแนะนำตัวละครหลัก (มีชื่อเพศชายหรือหญิงก็ได้) กำลังทำอะไรอยู่ที่ไหน
+- ตัวละครกำลังเจอสถานการณ์ที่ต้องตัดสินใจ
+- เล่าให้เห็นภาพชัดเจน ว่าตัวละครทำอะไรอยู่ อยู่ที่ไหน
+- โทน: หรรษา สนุก กวนๆ แต่เข้าใจง่าย
+- เนื้อเรื่อง 2-3 บรรทัด
+- ตัวเลือก A และ B ต้องต่างกันจริง
+
+ตอบในรูปแบบ JSON:
+{
+  "character": "ชื่อตัวละคร",
+  "text": "เนื้อเรื่องฉากนี้",
+  "choiceA": "ตัวเลือก A",
+  "choiceB": "ตัวเลือก B"
+}`;
+                } else {
+                    const previousChoice = choiceHistory[choiceHistory.length - 1];
+                    const previousScene = choiceScene - 1;
+                    prompt = `สร้างเกมเลือกทาง "เลือกทางไหนกันดีนะ?" ฉากที่ ${choiceScene}/5
+สถานการณ์หลัก: ${choiceSetting}
+ตัวละครหลัก: ${mainCharacter}
+สรุปเรื่องที่ผ่านมา: ${storyMemory}
+การเลือกฉากก่อน: เลือก ${previousChoice}
+
+กติกาสำคัญ (ต้องทำตามอย่างเคร่งครัด):
+1. ต้องเล่า "ต่อเนื่อง" จากฉากก่อนหน้า ห้ามเปลี่ยนเรื่องใหม่
+2. ต้องบอกผลของการเลือก ${previousChoice} ในฉากก่อนว่าเกิดอะไรขึ้น เช่น "คุณเลือกที่จะ... ผลก็คือ..."
+3. จากนั้นเล่าต่อว่าตัวละครทำอะไรต่อ แล้วเจอสถานการณ์ใหม่ที่ต้องตัดสินใจอีก
+4. ตัวละครต้องเป็นคนเดิม สถานการณ์ต้องต่อเนื่องกัน
+5. โทน: หรรษา สนุก กวนๆ แต่เข้าใจง่าย
+6. เนื้อเรื่อง 2-3 บรรทัด (บอกผลการเลือกก่อน แล้วเล่าต่อ)
+
+ตอบในรูปแบบ JSON:
+{
+  "text": "เนื้อเรื่องฉากนี้ที่ต่อเนื่อง",
+  "choiceA": "ตัวเลือก A",
+  "choiceB": "ตัวเลือก B"
+}`;
+                }
+                
+                const response = await callGemini(prompt);
+                const match = response.match(/\{[\s\S]*\}/);
+                const data = match ? JSON.parse(match[0]) : { text: 'คุณเดินอยู่ในสถานที่แห่งหนึ่ง...', choiceA: 'ไปทางซ้าย', choiceB: 'ไปทางขวา' };
+                
+                if (choiceScene === 1 && data.character) {
+                    mainCharacter = data.character;
+                }
+                
+                storyMemory += `ฉาก${choiceScene}: ${data.text.substring(0, 60)}... `;
+                
+                document.getElementById('storyText').textContent = data.text;
+                document.getElementById('choiceAText').textContent = data.choiceA;
+                document.getElementById('choiceBText').textContent = data.choiceB;
+            } catch (e) {
+                document.getElementById('storyText').textContent = `คุณอยู่ที่${choiceSetting} และต้องตัดสินใจ...`;
+                document.getElementById('choiceAText').textContent = 'เลือกทางที่ปลอดภัย';
+                document.getElementById('choiceBText').textContent = 'เสี่ยงดวงซักหน่อย';
+            }
+            
+            document.getElementById('choiceHistory').innerHTML = choiceHistory.map((c, i) => 
+                `<span style="display: inline-block; background: ${c === 'A' ? '#3b82f6' : '#ec4899'}; color: white; padding: 4px 10px; border-radius: 10px; font-size: 12px; margin: 2px;">ฉาก ${i+1}: ${c}</span>`
+            ).join('');
+        }
+
+        async function makeChoice(choice) {
+            choiceHistory.push(choice);
+            
+            if (choiceScene >= 5) {
+                await generateEnding();
+                return;
+            }
+            
+            choiceScene++;
+            await generateScene();
+        }
+
+        async function generateEnding() {
+            document.getElementById('choicePlaying').style.display = 'none';
+            document.getElementById('choiceFinished').style.display = 'block';
+            
+            const finalChoice = choiceHistory[choiceHistory.length - 1];
+            
+            try {
+                const prompt = `สร้างตอนจบเกม "เลือกทางไหนกันดีนะ?" ฉากที่ 5/5
+สถานการณ์หลัก: ${choiceSetting}
+ตัวละครหลัก: ${mainCharacter}
+สรุปเรื่องทั้งหมด: ${storyMemory}
+การเลือกฉากสุดท้าย: เลือก ${finalChoice}
+
+กติกาสำคัญ (ต้องทำตามอย่างเคร่งครัด):
+1. ตอนจบต้องเป็นบทสรุปของเรื่องเดียวกันที่เล่ามาตลอด 5 ฉาก
+2. ต้องบอกผลของการเลือก ${finalChoice} ในฉากสุดท้ายว่าเกิดอะไรขึ้น
+3. จากนั้นสรุปผลสุดท้ายของตัวละครว่า: เจ๊ง/รวย/รอด/ไม่รอด/สำเร็จ/ล้มเหลว (เลือกอย่างใดอย่างหนึ่งที่เหมาะสมกับเรื่อง)
+4. โทน: ตลก สนุก กวนๆ
+5. ความยาว 2-4 บรรทัด
+6. ไม่ต้องมีหักมุม แค่สรุปผลสั้นๆ
+
+ตอบในรูปแบบ JSON:
+{
+  "ending": "ตอนจบเรื่องที่สรุปผลสั้นๆ",
+  "result": "เจ๊ง หรือ รวย หรือ รอด หรือ ไม่รอด หรือ สำเร็จ หรือ ล้มเหลว"
+}`;
+                
+                const response = await callGemini(prompt);
+                const match = response.match(/\{[\s\S]*\}/);
+                const data = match ? JSON.parse(match[0]) : { ending: 'เรื่องจบแล้ว!', result: 'รอด' };
+                
+                showEnding(data.ending, data.result);
+            } catch (e) {
+                showEnding('เรื่องจบแล้ว! ตัวละครของคุณผ่านมาได้ด้วยดี', 'รอด');
+            }
+        }
+
+        function showEnding(ending, result) {
+            const iconDiv = document.getElementById('endingIcon');
+            const title = document.getElementById('endingTitle');
+            const box = document.getElementById('endingBox');
+            
+            const resultLower = result.toLowerCase();
+            
+            if (resultLower.includes('รวย') || resultLower.includes('สำเร็จ') || resultLower.includes('รอด')) {
+                iconDiv.style.background = 'linear-gradient(135deg, #fbbf24, #f59e0b)';
+                iconDiv.innerHTML = '🏆';
+                title.textContent = '🎉 สำเร็จ!';
+                box.className = 'ending-box ending-jackpot';
+            } else if (resultLower.includes('เจ๊ง') || resultLower.includes('ล้มเหลว') || resultLower.includes('ไม่รอด')) {
+                iconDiv.style.background = 'linear-gradient(135deg, #9ca3af, #6b7280)';
+                iconDiv.innerHTML = '😅';
+                title.textContent = '😅 เฟล!';
+                box.className = 'ending-box ending-fail';
+            } else {
+                iconDiv.style.background = 'linear-gradient(135deg, #60a5fa, #3b82f6)';
+                iconDiv.innerHTML = '🎭';
+                title.textContent = '🎭 จบเกม!';
+                box.className = 'ending-box';
+            }
+            
+            document.getElementById('endingText').textContent = ending;
+            document.getElementById('choicePath').textContent = choiceHistory.join(' → ');
+        }
+    </script>
+</body>
+</html>
